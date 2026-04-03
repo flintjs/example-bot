@@ -1,0 +1,4 @@
+{
+    "directory": "./src/languages",
+    "output": "./src/i18n/i18n.d.ts"
+}

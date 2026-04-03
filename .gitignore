@@ -1,0 +1,6 @@
+.env
+node_modules
+config.ts
+dist
+db.json
+src/i18n

@@ -1,0 +1,23 @@
+{
+    "compilerOptions": {
+        "composite": true,
+
+        "outDir": "dist",
+
+        "module": "nodenext",
+        "target": "esnext",
+        "moduleResolution": "nodenext",
+
+        "strict": true,
+        "skipLibCheck": true,
+        "allowSyntheticDefaultImports": true,
+        "types": ["node", "ms"]
+    },
+    "include": ["src/**/*"],
+    "references": [
+        { "path": "../core" },
+        { "path": "../i18n" },
+        { "path": "../logger" },
+        { "path": "../utils" }
+    ]
+}
