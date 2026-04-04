@@ -21,12 +21,14 @@ import type { Schedules } from "./types.js"
 
 import { config } from "./config.js"
 import "dotenv/config"
+import ms from "ms"
 
 export class ExampleBotClient extends FlintClient {
 
     i18n: LanguageHandler<LanguageKeys>
     scheduleHandler: ScheduleHandler<Schedules>
     settings: Database
+    ms: typeof ms
 
     constructor(options: FluxerClientOptions = {}) {
         super({
@@ -41,6 +43,8 @@ export class ExampleBotClient extends FlintClient {
                 status: StatusType.ONLINE
             }
         })
+
+        this.ms = ms
 
         this.logger = new Logger({
             prefix: "Bot",

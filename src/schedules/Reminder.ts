@@ -29,12 +29,14 @@ export default class Reminder extends Schedule<ReminderData> {
         if (!channel) return
 
         const message = await channel.messages.fetch(task.data.messageId).catch(() => null)
-        const reminder = `You asked me ${ms(new Date(task.createdAt).getTime(), { long: true })} to remind you: ${task.data.reminder}`
+        const reminder = `You asked me \`${ms(Date.now() - new Date(task.createdAt).getTime(), { long: true })}\` ago to remind you: ${task.data.reminder}`
 
         if (message) {
             await message.reply({ content: reminder })
+            return
         } else {
             await channel.send({ content: `<@${task.data.userId}> ` + reminder })
+            return
         }
 
     }
