@@ -1,23 +1,16 @@
 import { Schedule, ScheduledTask } from "@flint.js/core"
 import type { ExampleBotClient } from "../index.js"
 import { TextChannel } from "@fluxerjs/core"
+import { Schedules } from "../types.js"
 import ms from "ms"
 
-interface ReminderData {
-    messageId: string
-    userId: string
-    guildId: string
-    channelId: string
-    reminder: string
-}
-
-export default class Reminder extends Schedule<ReminderData> {
+export default class Reminder extends Schedule<Schedules["reminder"]> {
 
     constructor() {
         super("reminder")
     }
 
-    async run(client: ExampleBotClient, task: ScheduledTask<ReminderData>) {
+    async run(client: ExampleBotClient, task: ScheduledTask<Schedules["reminder"]>) {
 
         const guild = client.guilds.get(task.data.guildId)
         if (!guild) return
