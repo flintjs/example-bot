@@ -1,6 +1,8 @@
+import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3"
+import { Database, PrismaProvider } from "@flint.js/providers"
 import type { LanguageKeys } from "./i18n/i18n.js"
 import { LanguageHandler } from "@flint.js/i18n"
-import { Database } from "@flint.js/providers"
+import { PrismaClient } from "@prisma/client"
 import { Logger } from "@flint.js/logger"
 import {
     AntilinkMonitor,
@@ -22,6 +24,11 @@ import type { Schedules } from "./types.js"
 import { config } from "./config.js"
 import "dotenv/config"
 import ms from "ms"
+
+const adapter = new PrismaBetterSqlite3({
+    url: process.env.DATABASE_URL
+})
+const prisma = new PrismaClient({ adapter })
 
 export class ExampleBotClient extends FlintClient {
 
@@ -53,9 +60,7 @@ export class ExampleBotClient extends FlintClient {
         })
 
         this.settings = new Database(
-            new JSONProvider({
-                file: "./db.json"
-            })
+            new PrismaProvider(prisma, "settings")
         )
 
         this.scheduleHandler = new ScheduleHandler<Schedules>(this, {

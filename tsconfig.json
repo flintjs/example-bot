@@ -1,23 +1,30 @@
 {
     "compilerOptions": {
         "composite": true,
-
+        "rootDir": ".",
         "outDir": "dist",
-
-        "module": "nodenext",
+        "paths": {
+            "@prisma/*": ["./prisma/generated/*"]
+        },
+        "module": "esnext",
         "target": "esnext",
-        "moduleResolution": "nodenext",
-
+        "moduleResolution": "bundler",
         "strict": true,
         "skipLibCheck": true,
         "allowSyntheticDefaultImports": true,
+        "resolveJsonModule": true,
         "types": ["node", "ms"]
     },
-    "include": ["src/**/*"],
+    "include": ["src", "prisma", "*.ts"],
+    "exclude": ["node_modules"],
     "references": [
         { "path": "../core" },
         { "path": "../i18n" },
         { "path": "../logger" },
         { "path": "../utils" }
-    ]
+    ],
+    "tsc-alias": {
+        "resolveFullPaths": true,
+        "resolveFullExtension": ".js"
+    }
 }

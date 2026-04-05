@@ -1,6 +1,6 @@
+import { buildTimestamp, TimestampStyles } from "@flint.js/utils"
 import { ExampleBotClient } from "../../index.js"
 import { defineCommand } from "@flint.js/core"
-import ms from "ms"
 
 export default defineCommand({
     name: "reminder",
@@ -23,7 +23,7 @@ export default defineCommand({
             return message.reply("Please provide a reminder")
         }
 
-        await client.scheduleHandler.create("reminder", {
+        const data = {
             runAt: new Date(Date.now() + args.duration),
             data: {
                 messageId: message.id,
@@ -32,9 +32,10 @@ export default defineCommand({
                 guildId: message.guild!.id,
                 reminder: args.reminder
             }
-        })
+        }
+        const reminder = await client.scheduleHandler.create("reminder", data)
 
-        return message.reply(`Reminder created. You will be reminded in \`${ms(args.duration, { long: true })}\``)
+        return message.reply(`Reminder created. You will be reminded ${buildTimestamp(data.runAt, TimestampStyles.RelativeTime)}`)
     }
 
 })

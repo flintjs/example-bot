@@ -1,3 +1,4 @@
+import { buildTimestamp, TimestampStyles } from "@flint.js/utils"
 import { Schedule, ScheduledTask } from "@flint.js/core"
 import type { ExampleBotClient } from "../index.js"
 import { TextChannel } from "@fluxerjs/core"
@@ -22,7 +23,7 @@ export default class Reminder extends Schedule<Schedules["reminder"]> {
         if (!channel) return
 
         const message = await channel.messages.fetch(task.data.messageId).catch(() => null)
-        const reminder = `You asked me \`${ms(Date.now() - new Date(task.createdAt).getTime(), { long: true })}\` ago to remind you: ${task.data.reminder}`
+        const reminder = `You asked me ${buildTimestamp(new Date(task.createdAt + task.interval!), TimestampStyles.RelativeTime)} to remind you: ${task.data.reminder}`
 
         if (message) {
             await message.reply({ content: reminder })
