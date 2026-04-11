@@ -1,5 +1,7 @@
 import { ExampleBotClient } from "../../index.js"
 import { defineCommand } from "@flint.js/core"
+import { EmbedBuilder } from "@fluxerjs/core"
+import { toCode } from "@flint.js/utils"
 
 export default defineCommand({
     name: "help",
@@ -8,7 +10,11 @@ export default defineCommand({
     aliases: ["h"],
     prefixes: ["-"],
     args: [
-        { id: "command", type: "command" }
+        {
+            id: "command",
+            type: "command",
+            required: false
+        }
     ] as const,
 
     generateCodeBlock(content: string): string {
@@ -31,21 +37,35 @@ export default defineCommand({
             })
         }
 
-        const details = [
-            `Name: ${command.name}`,
-            `Description: ${command.description}`,
-            `Category: ${command.category}`,
-            `Aliases: ${command.aliases?.join(" | ") || "None"}`,
-            `Prefixes: ${command.prefixes?.join(" | ") || "None"}`,
-            `Allowed Channels: ${command.allowedChannels?.join(", ") || "All"}`,
-            `Disabled: ${command.disabled ? "✅" : "❌"}`,
-            `Owner Only: ${command.ownerOnly ? "✅" : "❌"}`,
-            `Permissions: ${client.commandHandler.resolveCommandPermissions(command.permissions)?.join(", ") || "N/A"}`
-        ].join("\n")
+        const usage = client.commandHandler.getCommandUsage(command)
 
-        const content = this.generateCodeBlock(details)
+        const optionals = [
+            { name: "Prefixes", value: command.prefixes?.map(p => toCode(p)) },
+            { name: "Aliases", value: command.aliases?.map(a => toCode(a)) },
+            { name: "Usage", value: toCode(`${client.commandHandler.prefix}${usage.usage}`) },
+            { name: "Flags", value: usage.flags.map(f => toCode(f)) },
+            { name: "Options", value: usage.options.map(o => toCode(o)) },
+            { name: "Permissions", value: client.commandHandler.resolveCommandPermissions(command.permissions) },
+        ]
 
-        return message.reply({ content })
+        let fields = []
+
+        for (const option of optionals) {
+            if (!option?.value?.length) continue
+            fields.push({
+                name: option.name,
+                value: typeof option.value === "string" ? option.value : option.value.join(" | ")
+            })
+        }
+
+        const embed = new EmbedBuilder()
+            .setTitle(`${command.category} - ${command.name}`)
+            .setDescription(command.description)
+            .addFields(...fields)
+            .setFooter({ text: "@flint.js" })
+            .setTimestamp()
+
+        return message.reply({ embeds: [embed] })
 
     }
 
