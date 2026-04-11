@@ -17,6 +17,8 @@ export default class enUS extends Language {
             INHIBITOR_OWNER_ONLY_EMBED_TITLE: "Owner only",
             INHIBITOR_OWNER_ONLY_EMBED_DESCRIPTION: "This command is restricted to owners only",
             PINGING: "Pinging...",
+            COMMAND_ARG_MISSING_EMBED_TITLE: "Missing Argument",
+            COMMAND_ARG_MISSING_EMBED_DESCRIPTION: "Argument `{argument}` is required for `{commandName}`\nUsage: `{usage}`",
         }
     }
 }

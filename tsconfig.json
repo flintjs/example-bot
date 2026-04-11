@@ -15,7 +15,7 @@
         "resolveJsonModule": true,
         "types": ["node", "ms"]
     },
-    "include": ["src", "prisma", "*.ts"],
+    "include": ["src", "prisma", "*.ts", "../fluxer-faq/src/commands/misc/faq.ts"],
     "exclude": ["node_modules"],
     "references": [
         { "path": "../core" },

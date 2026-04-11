@@ -15,7 +15,6 @@ import {
     ListenerHandler,
     MonitorHandler,
     ScheduleHandler,
-    JSONProvider,
     StatusType,
     FluxerClientOptions
 } from "@flint.js/core"
